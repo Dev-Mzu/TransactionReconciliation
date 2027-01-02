@@ -1,5 +1,7 @@
-enum Status {
-  case COMPLETED,PENDING, FAILED
+enum Status(val label:String) {
+  case COMPLETED extends Status("COMPLETED")
+  case PENDING extends Status("PENDING")
+  case FAILED extends Status("FAILED")
 }
 
 class Transaction(val transId: String,val status: Status,val amount: Double) {

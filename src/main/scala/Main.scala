@@ -1,8 +1,6 @@
 import Status.*
 
 import scala.annotation.tailrec
-import scala.language.postfixOps
-
 
 def printTransactions(transactions: List[Transaction]): Unit =
   //while list is not empty
@@ -21,24 +19,17 @@ object Main extends App {
   //println(trans1.toString())
 
   val nedbank = new Bank("Nedbank")
-  printTransactions(nedbank.getTransactions())
+  printTransactions(nedbank.getTransactions)
   //val stripe = new PaymentProcessor("Stripe")
 
-
 }
 
-//what if I want to inject the source at runtime like reading from a file
 class Bank(val sourceName: String) extends TransactionSource(sourceName) {
-  override def getTransactions(): List[Transaction] = {
-    val transactionList = List.empty[Transaction]
-    val trans1 = new Transaction("TX006",PENDING,500)
-    val trans2 = new Transaction("TX007",COMPLETED,100)
-    val trans3 = new Transaction("TX008",COMPLETED,1200)
-    val transList = trans1 :: transactionList
-    val transList2 = trans2 :: transList
-    val transList3 = trans3 :: transList2
-    transList3.reverse
-  }
+  def getTransactions: List[Transaction] =
+    getTransactions("bank_transactions.csv")
 }
 
-//class PaymentProcessor(val sourceName: String) extends TransactionSource(sourceName)
+class PaymentProcessor(val sourceName: String) extends TransactionSource(sourceName) {
+  def getTransactions: List[Transaction] =
+    getTransactions("processor_transactions.csv")
+}
